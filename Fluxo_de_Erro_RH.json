@@ -1,0 +1,232 @@
+{
+  "name": "Fluxo_de_Erro_RH",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -64
+      ],
+      "id": "5aba6b13-7fed-447d-912b-7767a7fe331b",
+      "name": "Error Trigger",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.execution.lastNodeExecuted }}",
+                    "rightValue": "Gemini",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "0f5d852b-10dc-4387-94c5-7928b1049850"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Falha IA"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -64,
+        -64
+      ],
+      "id": "98462f2e-b70d-468f-9381-ad7ee876ca87",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "gsglauco@gmail.com",
+        "subject": "Falha no fluxo do RH ",
+        "message": "=\"Ocorreu um erro no workflow: {{ $('Error Trigger').item.json.workflow.name }} Mensagem de erro: {{ $('Error Trigger').item.json.execution.error.message }} nó principal {{ $('Error Trigger').item.json.execution.lastNodeExecuted }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        -80
+      ],
+      "id": "df2493b0-8bd3-450e-aa4a-33513ec6b97f",
+      "name": "Send a message",
+      "webhookId": "2c4a4424-00b9-4363-bfe0-96542d8d7776",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4gmTwY3wlnSvMbc7",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1obHr-fYBmerPkVsVmjgEwtF9FC-vgS_PyUoChgW-lvs",
+          "mode": "list",
+          "cachedResultName": "ESCALA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1obHr-fYBmerPkVsVmjgEwtF9FC-vgS_PyUoChgW-lvs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2142413260,
+          "mode": "list",
+          "cachedResultName": "Erros",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1obHr-fYBmerPkVsVmjgEwtF9FC-vgS_PyUoChgW-lvs/edit#gid=2142413260"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID Execucao": "={{ $('Error Trigger').item.json.execution.id }}",
+            "Nome Workflow": "={{ $('Error Trigger').item.json.workflow.name }}",
+            "Nó com Erro": "={{ $('Error Trigger').item.json.execution.lastNodeExecuted }}",
+            "Mensagem Erro": "={{ $('Error Trigger').item.json.execution.error.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID Execucao",
+              "displayName": "ID Execucao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nome Workflow",
+              "displayName": "Nome Workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nó com Erro",
+              "displayName": "Nó com Erro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mensagem Erro",
+              "displayName": "Mensagem Erro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        128
+      ],
+      "id": "07d19505-a887-4efe-9bd0-1e965dfca8c5",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "akKdxiuMak3mXl26",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Fluxo de Erro",
+        "height": 432,
+        "width": 1072,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -416,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "f1f64e68-0966-47c2-af9c-f6282ba4e2ee",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a82cb6fe-08c0-481e-8e3d-c28a7a5df99e",
+  "meta": {
+    "instanceId": "a38009189525ceeb1f1d890cf68b025804010aabee2a77626fdb27c796988e8c"
+  },
+  "nodeGroups": [],
+  "id": "3vDx9dM2LmtnMF0J",
+  "tags": []
+}
