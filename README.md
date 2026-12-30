@@ -3,6 +3,8 @@
 1.1 Descrição do Problema e da Solução
 As informações de RH ficam espalhadas entre planilhas, documentos e agenda, e consultar cada uma depende do atendimento manual. A solução é um agente no Telegram que confere o ID do colaborador, consulta as planilhas e a base vetorial de normas, agenda reuniões depois da confirmação do usuário, classifica cada atendimento, grava um registro da execução e envia as falhas para um fluxo de erro separado.
 
+Link Youtube: https://youtu.be/9uI0SF0ldjE
+
 1.2 Arquitetura e Principais Nós
 O workflow tem quatro blocos: Automação n8n RH (atendimento), RAG + Embeddings (ingestão do PDF), MCP Servidor RH (busca publicada por MCP) e Fluxo de Erro RH (workflow separado, definido em Settings, Error Workflow). Os nós e suas configurações estão no Quadro 1. O caminho de uma pergunta é: Telegram Trigger, AI Agent, ferramenta escolhida (Sheets, Calendar, Supabase ou MCP Client), Create a row para o log e Send a text message para a resposta.
 
